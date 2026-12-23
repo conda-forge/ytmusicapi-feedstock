@@ -15,14 +15,14 @@ source:
 build:
   number: 0
   noarch: python
-  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  script: ${{ PYTHON }} -m pip install . -vv
   python:
     entry_points:
       - ytmusicapi = ytmusicapi.setup:main
 
 requirements:
   host:
-    - python ${{ python_min }}*
+    - python ${{ python_min }}.*
     - setuptools >=65
     - setuptools-scm >=7
     - requests
@@ -41,7 +41,6 @@ tests:
         - "*"
   - requirements:
       run:
-        - pip
         - python ${{ python_min }}.*
     script:
       - ytmusicapi --help
